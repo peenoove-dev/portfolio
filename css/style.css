@@ -105,3 +105,11 @@ dialog .x{float:right;border:0;background:var(--glass);color:var(--ink);width:36
   *,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .blur-in,.reveal{opacity:1;filter:none;transform:none}
 }
+
+/* ผลงานที่เปิดเว็บได้ */
+.card .live{position:absolute;top:18px;left:20px;display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 11px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);z-index:1}
+.card .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fa36b;box-shadow:0 0 0 0 rgba(47,163,107,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+dialog #dl{margin-top:20px}
+dialog #dl[hidden],dialog .note[hidden]{display:none}
+dialog .note{font-size:13px;margin:12px 0 0}

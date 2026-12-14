@@ -1,5 +1,7 @@
 // ===== ข้อมูลผลงาน: แก้ตรงนี้เป็นของจริงของคุณ =====
 const PROJECTS = [
+  {title:"Secret Faker (เกมตัวปลอม)",type:"web",label:"เว็บ · เกมออนไลน์",live:true,url:"https://secret-faker.onrender.com/",desc:"เกมออนไลน์หลายคนเล่นเป็นห้อง ระบบบัญชีผู้เล่น โปรไฟล์ และเอฟเฟกต์พิเศษ ออกแบบและพัฒนาเองทั้งหมด",tags:["JavaScript","Render","Upstash Redis"],colors:["#4f8f86","#7fa6b8"]},
+  {title:"PC Spec Assistant",type:"web",label:"เว็บ · เครื่องมือ",live:true,url:"https://pc-spec-assistant.onrender.com/",desc:"ผู้ช่วยแนะนำสเปกคอมพิวเตอร์ ช่วยให้เลือกชิ้นส่วนได้ง่ายขึ้น",tags:["Web App","Render"],colors:["#5a78b5","#a7b4c9"]},
   {title:"แอปจดบันทึก",type:"app",label:"แอป",desc:"แอปจดบันทึกที่ซิงค์ข้ามอุปกรณ์ ออกแบบให้เปิดแล้วเขียนได้ทันที",tags:["React","Firebase"],colors:["#6f8fd8","#9aa9c9"]},
   {title:"เว็บร้านกาแฟ",type:"web",label:"เว็บ",desc:"เว็บไซต์ร้านกาแฟพร้อมเมนูและระบบจองโต๊ะ ใช้ได้ดีบนมือถือ",tags:["HTML","CSS","JS"],colors:["#a7b4c9","#5c7db8"]},
   {title:"ระบบแบรนด์",type:"design",label:"ดีไซน์",desc:"โลโก้ สี และตัวอักษรสำหรับธุรกิจขนาดเล็ก พร้อมคู่มือการใช้งาน",tags:["Figma","Illustrator"],colors:["#7fa6b8","#4f6fa8"]},
@@ -16,7 +18,8 @@ PROJECTS.forEach(p=>{
   b.className = 'card glass reveal';
   b.dataset.type = p.type;
   b.innerHTML = `<div class="art" style="background:linear-gradient(135deg,${p.colors[0]},${p.colors[1]})"></div>
-    <small>${p.label}</small><h3>${p.title}</h3><span class="go">ดูรายละเอียด</span>`;
+    <small>${p.label}</small><h3>${p.title}</h3><span class="go">${p.url?"ดูรายละเอียดและเปิดเว็บ":"ดูรายละเอียด"}</span>`;
+  if(p.live) b.insertAdjacentHTML('afterbegin','<span class="live">ออนไลน์</span>');
   b.addEventListener('pointermove',e=>{
     const r = b.getBoundingClientRect();
     b.style.setProperty('--mx',(e.clientX-r.left)+'px');
@@ -25,6 +28,8 @@ PROJECTS.forEach(p=>{
   b.addEventListener('click',()=>{
     dc.textContent = p.label; dt.textContent = p.title; dd.textContent = p.desc;
     dk.innerHTML = p.tags.map(t=>`<span>${t}</span>`).join('');
+    dl.hidden = dn.hidden = !p.url;
+    if(p.url){ dl.href = p.url; dn.textContent = 'เว็บอยู่บน Render แผนฟรี การเปิดครั้งแรกอาจใช้เวลาโหลดสักครู่'; }
     dlg.showModal();
   });
   grid.appendChild(b);
