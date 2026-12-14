@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>พอร์ตโฟลิโอ | ชื่อของคุณ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="พอร์ตโฟลิโอของ [ชื่อของคุณ] นักออกแบบและนักพัฒนาเว็บ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="glass" id="nav" aria-label="เมนูหลัก">
+  <a class="logo" href="#top">ชื่อของคุณ</a>
+  <a class="h" href="#work">ผลงาน</a>
+  <a class="h" href="#about">เกี่ยวกับ</a>
+  <a href="#contact">ติดต่อ</a>
+  <button id="theme" aria-label="สลับโหมดสว่างและมืด">◐</button>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1 class="blur-in"><span>ออกแบบ</span><br><span>สิ่งที่ใช้งานได้จริง</span></h1>
+    <p class="blur-in d2">[ชื่อของคุณ] นักออกแบบและนักพัฒนาเว็บ มุ่งเน้นงานที่ชัดเจน เรียบง่าย และใช้งานง่าย</p>
+    <div class="blur-in d3">
+      <a class="btn" href="#work">ดูผลงาน</a>
+      <a class="btn ghost" href="#contact">ติดต่อ</a>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <h2 class="reveal">ผลงาน</h2>
+  <p class="lead reveal">เลือกดูตามประเภท และเลือกการ์ดเพื่ออ่านรายละเอียด</p>
+  <div class="tabs glass reveal" role="group" aria-label="กรองผลงาน">
+    <button aria-pressed="true" data-f="all">ทั้งหมด</button>
+    <button aria-pressed="false" data-f="web">เว็บ</button>
+    <button aria-pressed="false" data-f="app">แอป</button>
+    <button aria-pressed="false" data-f="design">ดีไซน์</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="about">
+  <h2 class="reveal">เกี่ยวกับ</h2>
+  <p class="lead reveal">แนะนำตัวสั้นๆ ตรงนี้ เช่น การศึกษา ประสบการณ์ และสิ่งที่สนใจ</p>
+  <div class="about">
+    <div class="box glass reveal"><h3>ทักษะ</h3>
+      <div class="chips"><span>UI/UX</span><span>HTML/CSS</span><span>JavaScript</span><span>React</span><span>Figma</span></div></div>
+    <div class="box glass reveal"><h3>ประสบการณ์</h3>
+      <p>2024 – ปัจจุบัน ตำแหน่งของคุณ บริษัทของคุณ<br>2022 – 2024 ตำแหน่งก่อนหน้า</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact glass reveal">
+    <h2>ติดต่องาน</h2>
+    <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+    <a class="btn" href="mailto:hello@example.com">ส่งอีเมล</a>
+  </div>
+</section>
+<footer>© 2026 ชื่อของคุณ</footer>
+
+<dialog id="dlg">
+  <div class="sheet glass">
+    <button class="x" aria-label="ปิด">✕</button>
+    <small id="dc"></small><h3 id="dt"></h3><p id="dd"></p><div class="chips" id="dk"></div>
+  </div>
+</dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>
