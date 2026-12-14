@@ -10,21 +10,128 @@ const PROJECTS = [
   {title:"โปสเตอร์งานดนตรี",type:"design",label:"ดีไซน์",desc:"ชุดโปสเตอร์และสื่อออนไลน์สำหรับงานดนตรีประจำปี",tags:["Photoshop","Figma"],colors:["#8a96b8","#3f5b94"]}
 ];
 
-const grid = document.getElementById('grid');
-const dlg = document.getElementById('dlg');
+const $ = s => document.querySelector(s);
+const pages = [...document.querySelectorAll('.page')];
+const N = pages.length;
+const dur = 1050;           // ต้องตรงกับ --dur ใน CSS
+let cur = 0, busy = false;
 
+// ลำดับการโผล่ของข้อความในแต่ละหน้า
+pages.forEach(p=>p.querySelectorAll('[data-r]').forEach((el,i)=>el.style.setProperty('--i',i)));
+
+// จุดนำทางด้านขวา
+const dots = $('#dots');
+pages.forEach((p,i)=>{
+  const b = document.createElement('button');
+  b.setAttribute('aria-label','ไปหน้า '+(i+1)+': '+p.getAttribute('aria-label'));
+  b.addEventListener('click',()=>go(i));
+  dots.appendChild(b);
+});
+
+function render(){
+  pages.forEach((p,i)=>{
+    p.classList.toggle('active', i===cur);
+    p.classList.toggle('before', i<cur);
+    p.classList.toggle('after', i>cur);
+    p.classList.toggle('near', Math.abs(i-cur)===1);
+    p.inert = i!==cur;
+  });
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  document.querySelectorAll('nav a[data-go]').forEach(a=>a.classList.toggle('on',+a.dataset.go===cur));
+  $('#bar').style.transform = `scaleX(${(cur+1)/N})`;
+  $('#hint').classList.toggle('off', cur===N-1);
+  const c = $('#cur'); c.classList.add('swap');
+  setTimeout(()=>{ c.textContent = String(cur+1).padStart(2,'0'); c.classList.remove('swap'); },300);
+  const inner = pages[cur].querySelector('.inner'); if(inner) inner.scrollTop = 0;
+}
+
+function go(i){
+  i = Math.max(0, Math.min(N-1, i));
+  if(i===cur || busy) return;
+  busy = true; cur = i; render();
+  history.replaceState(null,'','#'+pages[cur].id);
+  setTimeout(()=>busy=false, dur+80);
+}
+const next = ()=>go(cur+1), prev = ()=>go(cur-1);
+
+// ถ้าเนื้อหาในหน้ายาวกว่าจอ ให้เลื่อนในหน้านั้นก่อน แล้วค่อยเปลี่ยนหน้าเมื่อสุดขอบ
+function canScroll(dir){
+  const el = pages[cur].querySelector('.inner');
+  if(!el || el.scrollHeight<=el.clientHeight+2) return false;
+  return dir>0 ? el.scrollTop+el.clientHeight < el.scrollHeight-2 : el.scrollTop>2;
+}
+const dialogOpen = ()=>$('#dlg').open;
+
+// เมาส์ล้อ / ทัชแพด
+let lastT = 0, lastD = 0;
+addEventListener('wheel',e=>{
+  if(dialogOpen()) return;
+  const d = e.deltaY;
+  if(Math.abs(d)<4) return;
+  if(canScroll(d)) return;
+  e.preventDefault();
+  const now = performance.now();
+  const fresh = now-lastT>140 || Math.abs(d)>lastD*1.6;   // แยกการเลื่อนครั้งใหม่ออกจากแรงเฉื่อยของทัชแพด
+  lastT = now; lastD = Math.abs(d);
+  if(busy || !fresh) return;
+  d>0 ? next() : prev();
+},{passive:false});
+
+// คีย์บอร์ด
+addEventListener('keydown',e=>{
+  if(dialogOpen() || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const k = e.key;
+  if(['ArrowDown','PageDown'].includes(k) || (k===' '&&!e.shiftKey)){ if(!canScroll(1)){e.preventDefault();next();} }
+  else if(['ArrowUp','PageUp'].includes(k) || (k===' '&&e.shiftKey)){ if(!canScroll(-1)){e.preventDefault();prev();} }
+  else if(k==='Home'){ e.preventDefault(); go(0); }
+  else if(k==='End'){ e.preventDefault(); go(N-1); }
+});
+
+// ปัดบนมือถือ
+let ty = null, tx = null;
+addEventListener('touchstart',e=>{ ty = e.touches[0].clientY; tx = e.touches[0].clientX; },{passive:true});
+addEventListener('touchend',e=>{
+  if(ty===null || dialogOpen()) return;
+  const dy = ty-e.changedTouches[0].clientY, dx = tx-e.changedTouches[0].clientX;
+  ty = null;
+  if(Math.abs(dy)<50 || Math.abs(dy)<Math.abs(dx)) return;
+  if(canScroll(dy)) return;
+  dy>0 ? next() : prev();
+},{passive:true});
+
+// ลิงก์ในหน้า
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); go(+a.dataset.go); }));
+
+// ===== เอฟเฟกต์ตามเมาส์ =====
+const blobs = [...document.querySelectorAll('.blobs i')];
+const glow = $('.cursor'), h1 = $('#h1');
+addEventListener('pointermove',e=>{
+  const x = e.clientX/innerWidth-.5, y = e.clientY/innerHeight-.5;
+  blobs.forEach((b,i)=>{ const k=(i+1)*28; b.style.transform=`translate(${-x*k}px,${-y*k}px)`; });
+  glow.classList.add('on');
+  glow.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+  h1.style.transform = `translate(${x*16}px,${y*10}px)`;
+});
+document.documentElement.addEventListener('pointerleave',()=>glow.classList.remove('on'));
+
+// ===== การ์ดผลงาน =====
+const grid = $('#grid'), dlg = $('#dlg');
 PROJECTS.forEach(p=>{
   const b = document.createElement('button');
-  b.className = 'card glass reveal';
+  b.className = 'card glass';
   b.dataset.type = p.type;
   b.innerHTML = `<div class="art" style="background:linear-gradient(135deg,${p.colors[0]},${p.colors[1]})"></div>
     <small>${p.label}</small><h3>${p.title}</h3><span class="go">${p.url?"ดูรายละเอียดและเปิดเว็บ":"ดูรายละเอียด"}</span>`;
   if(p.live) b.insertAdjacentHTML('afterbegin','<span class="live">ออนไลน์</span>');
   b.addEventListener('pointermove',e=>{
     const r = b.getBoundingClientRect();
-    b.style.setProperty('--mx',(e.clientX-r.left)+'px');
-    b.style.setProperty('--my',(e.clientY-r.top)+'px');
+    const px = (e.clientX-r.left)/r.width, py = (e.clientY-r.top)/r.height;
+    b.style.setProperty('--mx',(px*r.width)+'px');
+    b.style.setProperty('--my',(py*r.height)+'px');
+    b.style.setProperty('--ry',((px-.5)*10)+'deg');
+    b.style.setProperty('--rx',((.5-py)*10)+'deg');
   });
+  b.addEventListener('pointerleave',()=>{ b.style.setProperty('--rx','0deg'); b.style.setProperty('--ry','0deg'); });
   b.addEventListener('click',()=>{
     dc.textContent = p.label; dt.textContent = p.title; dd.textContent = p.desc;
     dk.innerHTML = p.tags.map(t=>`<span>${t}</span>`).join('');
@@ -35,7 +142,6 @@ PROJECTS.forEach(p=>{
   grid.appendChild(b);
 });
 
-// กรองผลงาน
 document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed', x===btn));
   grid.querySelectorAll('.card').forEach(c=>{
@@ -43,23 +149,17 @@ document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('cli
   });
 }));
 
-// ปิดหน้าต่างรายละเอียด
 dlg.querySelector('.x').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
 
-// เลื่อนเจอแล้วค่อยๆ ชัด
-const io = new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach((el,i)=>{ el.style.transitionDelay=(i%3)*90+'ms'; io.observe(el); });
-
-// เมนูเบลอเพิ่มเมื่อเลื่อนลง
-const nav = document.getElementById('nav');
-const onScroll = ()=>nav.classList.toggle('scrolled', scrollY>40);
-addEventListener('scroll',onScroll,{passive:true}); onScroll();
-
 // สลับโหมดสว่าง/มืด
-document.getElementById('theme').addEventListener('click',()=>{
+$('#theme').addEventListener('click',()=>{
   const r = document.documentElement;
   r.dataset.theme = getComputedStyle(r).colorScheme==='dark' ? 'light' : 'dark';
 });
+
+// เริ่มต้น (รองรับเปิดลิงก์ที่มี #work เป็นต้น)
+const start = pages.findIndex(p=>'#'+p.id===location.hash);
+cur = start>=0 ? start : 0;
+pages.forEach(p=>p.style.transition='none'); render();
+requestAnimationFrame(()=>requestAnimationFrame(()=>pages.forEach(p=>p.style.transition='')));

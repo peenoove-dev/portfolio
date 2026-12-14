@@ -12,57 +12,81 @@
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><b id="bar"></b></div>
 
 <nav class="glass" id="nav" aria-label="เมนูหลัก">
-  <a class="logo" href="#top">ชื่อของคุณ</a>
-  <a class="h" href="#work">ผลงาน</a>
-  <a class="h" href="#about">เกี่ยวกับ</a>
-  <a href="#contact">ติดต่อ</a>
+  <a class="logo" href="#top" data-go="0">ชื่อของคุณ</a>
+  <a class="h" href="#work" data-go="1">ผลงาน</a>
+  <a class="h" href="#about" data-go="2">เกี่ยวกับ</a>
+  <a href="#contact" data-go="3">ติดต่อ</a>
   <button id="theme" aria-label="สลับโหมดสว่างและมืด">◐</button>
 </nav>
 
-<header class="hero" id="top">
-  <div>
-    <h1 class="blur-in"><span>ออกแบบ</span><br><span>สิ่งที่ใช้งานได้จริง</span></h1>
-    <p class="blur-in d2">[ชื่อของคุณ] นักออกแบบและนักพัฒนาเว็บ มุ่งเน้นงานที่ชัดเจน เรียบง่าย และใช้งานง่าย</p>
-    <div class="blur-in d3">
-      <a class="btn" href="#work">ดูผลงาน</a>
-      <a class="btn ghost" href="#contact">ติดต่อ</a>
+<aside class="dots" id="dots" aria-label="เลือกหน้า"></aside>
+<div class="count" aria-hidden="true"><b id="cur">01</b><span>/ 04</span></div>
+<div class="hint" id="hint" aria-hidden="true"><i></i><span>เลื่อนเพื่อไปต่อ</span></div>
+
+<main id="deck">
+  <!-- หน้า 1 -->
+  <section class="page" id="top" aria-label="หน้าแรก">
+    <div class="inner hero">
+      <small class="eyebrow" data-r>นักออกแบบและนักพัฒนาเว็บ</small>
+      <h1 id="h1"><span class="ln"><span data-r>ออกแบบ</span></span><br><span class="ln"><span data-r>สิ่งที่ใช้งานได้จริง</span></span></h1>
+      <p data-r>[ชื่อของคุณ] นักออกแบบและนักพัฒนาเว็บ มุ่งเน้นงานที่ชัดเจน เรียบง่าย และใช้งานง่าย</p>
+      <div data-r>
+        <a class="btn" href="#work" data-go="1">ดูผลงาน</a>
+        <a class="btn ghost" href="#contact" data-go="3">ติดต่อ</a>
+      </div>
     </div>
-  </div>
-</header>
+  </section>
 
-<section id="work">
-  <h2 class="reveal">ผลงาน</h2>
-  <p class="lead reveal">เลือกดูตามประเภท และเลือกการ์ดเพื่ออ่านรายละเอียด</p>
-  <div class="tabs glass reveal" role="group" aria-label="กรองผลงาน">
-    <button aria-pressed="true" data-f="all">ทั้งหมด</button>
-    <button aria-pressed="false" data-f="web">เว็บ</button>
-    <button aria-pressed="false" data-f="app">แอป</button>
-    <button aria-pressed="false" data-f="design">ดีไซน์</button>
-  </div>
-  <div class="grid" id="grid"></div>
-</section>
+  <!-- หน้า 2 -->
+  <section class="page" id="work" aria-label="ผลงาน">
+    <div class="inner wide">
+      <div class="head">
+        <div>
+          <h2 data-r>ผลงาน</h2>
+          <p class="lead" data-r>เลือกดูตามประเภท และเลือกการ์ดเพื่ออ่านรายละเอียด</p>
+        </div>
+        <div class="tabs glass" role="group" aria-label="กรองผลงาน" data-r>
+          <button aria-pressed="true" data-f="all">ทั้งหมด</button>
+          <button aria-pressed="false" data-f="web">เว็บ</button>
+          <button aria-pressed="false" data-f="app">แอป</button>
+          <button aria-pressed="false" data-f="design">ดีไซน์</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
 
-<section id="about">
-  <h2 class="reveal">เกี่ยวกับ</h2>
-  <p class="lead reveal">แนะนำตัวสั้นๆ ตรงนี้ เช่น การศึกษา ประสบการณ์ และสิ่งที่สนใจ</p>
-  <div class="about">
-    <div class="box glass reveal"><h3>ทักษะ</h3>
-      <div class="chips"><span>UI/UX</span><span>HTML/CSS</span><span>JavaScript</span><span>React</span><span>Figma</span></div></div>
-    <div class="box glass reveal"><h3>ประสบการณ์</h3>
-      <p>2024 – ปัจจุบัน ตำแหน่งของคุณ บริษัทของคุณ<br>2022 – 2024 ตำแหน่งก่อนหน้า</p></div>
-  </div>
-</section>
+  <!-- หน้า 3 -->
+  <section class="page" id="about" aria-label="เกี่ยวกับ">
+    <div class="inner">
+      <h2 data-r>เกี่ยวกับ</h2>
+      <p class="lead" data-r>แนะนำตัวสั้นๆ ตรงนี้ เช่น การศึกษา ประสบการณ์ และสิ่งที่สนใจ</p>
+      <div class="about">
+        <div class="box glass" data-r><h3>ทักษะ</h3>
+          <div class="chips"><span>UI/UX</span><span>HTML/CSS</span><span>JavaScript</span><span>React</span><span>Figma</span></div></div>
+        <div class="box glass" data-r><h3>ประสบการณ์</h3>
+          <p>2024 – ปัจจุบัน ตำแหน่งของคุณ บริษัทของคุณ<br>2022 – 2024 ตำแหน่งก่อนหน้า</p></div>
+      </div>
+    </div>
+  </section>
 
-<section id="contact">
-  <div class="contact glass reveal">
-    <h2>ติดต่องาน</h2>
-    <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
-    <a class="btn" href="mailto:hello@example.com">ส่งอีเมล</a>
-  </div>
-</section>
-<footer>© 2026 ชื่อของคุณ</footer>
+  <!-- หน้า 4 -->
+  <section class="page" id="contact" aria-label="ติดต่อ">
+    <div class="inner">
+      <div class="contact glass" data-r>
+        <h2>ติดต่องาน</h2>
+        <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+        <a class="btn" href="mailto:hello@example.com">ส่งอีเมล</a>
+      </div>
+      <footer data-r>© 2026 ชื่อของคุณ</footer>
+    </div>
+  </section>
+</main>
 
 <dialog id="dlg">
   <div class="sheet glass">
