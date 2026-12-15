@@ -17,22 +17,13 @@
 <a href="#home" class="on">หน้าแรก</a><a href="#about">เกี่ยวกับ</a><a href="#work">ผลงาน</a><a href="#contact">ติดต่อ</a></nav>
 
 <section id="home" class="pin" style="height:320vh"><div class="stage">
-<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
-<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08122b"/><stop offset=".55" stop-color="#2c6a82"/><stop offset="1" stop-color="#8fa9b4"/></linearGradient>
-<radialGradient id="gl"><stop offset="0" stop-color="#ffe9d0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9d0" stop-opacity="0"/></radialGradient>
-<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9ee"/><stop offset=".5" stop-color="#7f9bad"/><stop offset="1" stop-color="#0d1a2b"/></linearGradient>
-<g id="tt"><path d="M0 0H340Q270 280 310 540Q335 740 400 900H0Z" fill="#05140d"/><path d="M130 0H250Q205 250 225 470Q185 250 130 0Z" fill="#0c2a1b"/>
-<g fill="#2d6b3b"><ellipse cx="300" cy="700" rx="110" ry="40" transform="rotate(-25 300 700)"/><ellipse cx="170" cy="780" rx="130" ry="46" transform="rotate(15 170 780)"/><ellipse cx="380" cy="830" rx="120" ry="40" transform="rotate(-10 380 830)"/></g></g>
-</defs>
-<g data-l="sky"><rect width="1600" height="900" fill="url(#sk)"/><circle cx="800" cy="430" r="260" fill="url(#gl)"/>
-<g fill="#fff" opacity=".8"><circle cx="200" cy="120" r="1.6"/><circle cx="520" cy="70" r="1.4"/><circle cx="1010" cy="130" r="1.8"/><circle cx="1330" cy="60" r="1.5"/><circle cx="1480" cy="210" r="1.4"/><circle cx="700" cy="200" r="1.2"/></g></g>
-<g data-l="mtn"><path d="M200 760L560 500L700 440L800 470L930 420L1090 470L1400 640L1600 760V900H200Z" fill="url(#mt)"/></g>
-<g data-l="me"><path d="M772 590Q800 576 828 590L840 780H760Z" fill="#c9d2e6"/><circle cx="800" cy="562" r="22" fill="#1a1d2e"/><rect x="772" y="608" width="56" height="12" fill="#6b85c7"/></g>
-<g data-l="tl"><use href="#tt"/></g>
-<g data-l="tr"><use href="#tt" transform="translate(1600 0) scale(-1 1)"/></g>
-</svg>
+<div class="l sky" data-l="sky"></div>
+<div class="l w" style="bottom:9vh"><img data-l="mtn" class="mtn" src="img/mountain.webp" alt=""></div>
 <h1 class="ttl" id="ht">ยินดีต้อนรับสู่<br>พอร์ตโฟลิโอของ ชื่อของคุณ</h1>
+<div class="l w" style="bottom:-2vh"><img data-l="me" class="me" src="img/person.webp" alt=""></div>
+<img class="l tl" data-l="tl" src="img/trees-left.webp" alt="">
+<img class="l tr" data-l="tr" src="img/trees-right.webp" alt="">
+<div class="l ground"></div>
 <div class="cue" id="cue">เลื่อนเมาส์ลงเพื่อเริ่ม</div>
 <div class="fade" id="hf"></div>
 </div></section>
