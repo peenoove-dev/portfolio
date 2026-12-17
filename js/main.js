@@ -79,7 +79,6 @@ let y = scrollY, cur = -1;
   const W = innerWidth;
   L.tl.style.transform = `translateX(${-p*W*.8}px) scale(${1+p*.3})`;
   L.tr.style.transform = `translateX(${p*W*.8}px) scale(${1+p*.3})`;
-  L.cu.style.opacity = 1-ez(cl((p-.05)/.3));
   const t = ez(cl((p-.22)/.45));
   $('#ht').style.cssText = `opacity:${t};transform:translateY(${(1-t)*55}vh)`;
   $('#hf').style.opacity = cl((p-.8)/.2);
