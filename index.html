@@ -8,10 +8,11 @@
 <meta name="theme-color" content="#050510">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;700&family=Prompt:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="load" id="load"><b id="lc">0</b><span>PORTFOLIO — ชื่อของคุณ</span></div><div id="bar"></div><div id="cur"><i></i></div>
 <svg id="topo" aria-hidden="true"></svg>
 <nav id="nav" aria-label="เมนูหลัก"><i id="mas" aria-hidden="true">◕‿◕</i>
 <a href="#home" class="on">หน้าแรก</a><a href="#about">เกี่ยวกับ</a><a href="#work">ผลงาน</a><a href="#contact">ติดต่อ</a></nav>
@@ -30,24 +31,25 @@
 </div></section>
 
 <section id="about"><div class="wrap">
-<h2 class="big">เกี่ยวกับฉัน</h2>
+<span class="idx">01 — เกี่ยวกับ</span><h2 class="big" data-split>เกี่ยวกับฉัน</h2>
 <div class="intro">
-<div class="hi"><p>สวัสดี ฉันคือ</p><h3>ชื่อของคุณ<br>นามสกุล</h3><a class="btn" href="#contact">ดาวน์โหลด CV</a></div>
+<div class="hi"><p data-r>สวัสดี ฉันคือ</p><h3 data-split>ชื่อของคุณ<br>นามสกุล</h3><a class="btn" data-r style="--d:.35s" href="#contact">ดาวน์โหลด CV</a></div>
 <div class="photo" id="photo"><img src="img/me.webp" alt="ภาพโปรไฟล์"><div class="alt"><img src="img/me-kimono.webp" alt=""></div></div>
-<div class="bio"><p>นักออกแบบและนักพัฒนาเว็บ มุ่งเน้นงานที่ชัดเจน เรียบง่าย และใช้งานง่าย แก้ข้อความตรงนี้เป็นการแนะนำตัวของคุณ</p><a class="btn" href="#work">ดูผลงาน</a></div>
+<div class="bio"><p data-r style="--d:.2s">นักออกแบบและนักพัฒนาเว็บ มุ่งเน้นงานที่ชัดเจน เรียบง่าย และใช้งานง่าย แก้ข้อความตรงนี้เป็นการแนะนำตัวของคุณ</p><a class="btn" data-r style="--d:.4s" href="#work">ดูผลงาน</a></div>
 </div>
+<div class="mq" id="mq" aria-hidden="true"></div>
 <div class="cols">
-<div><h4>การศึกษา</h4><ol class="tl">
+<div data-r><h4>การศึกษา</h4><ol class="tl">
 <li><b>มหาวิทยาลัยของคุณ</b><small>2024 – ปัจจุบัน · สาขาของคุณ</small></li>
 <li><b>โรงเรียน / วิทยาลัยเดิม</b><small>2021 – 2024 · แผนกของคุณ</small></li></ol></div>
-<div><h4>ประสบการณ์</h4><ol class="tl">
+<div data-r style="--d:.15s"><h4>ประสบการณ์</h4><ol class="tl">
 <li><b>ตำแหน่งปัจจุบัน</b><small>2024 – ปัจจุบัน · บริษัทของคุณ</small></li>
 <li><b>ตำแหน่งก่อนหน้า</b><small>2022 – 2024 · ที่ทำงานเดิม</small></li></ol></div>
 </div>
 <div class="folders">
-<a class="folder" href="#work" style="--c1:#6f8fd8;--c2:#2f66f0"><div class="sheets"><i></i><i></i><i></i></div><div class="front"><b id="np">0</b><span>ผลงาน</span></div></a>
-<a class="folder" href="#about" style="--c1:#f0b36a;--c2:#e0703f"><div class="sheets"><i></i><i></i><i></i></div><div class="front"><b>3</b><span>ใบประกาศ</span></div></a>
-<a class="folder" href="#about" style="--c1:#7fd1b0;--c2:#2f9a7a"><div class="sheets"><i></i><i></i><i></i></div><div class="front"><b>2</b><span>รางวัล</span></div></a>
+<a class="folder" data-r href="#work" style="--c1:#6f8fd8;--c2:#2f66f0"><div class="sheets"><i></i><i></i><i></i></div><div class="front"><b id="np">0</b><span>ผลงาน</span></div></a>
+<a class="folder" data-r href="#about" style="--c1:#f0b36a;--c2:#e0703f"><div class="sheets"><i></i><i></i><i></i></div><div class="front"><b>3</b><span>ใบประกาศ</span></div></a>
+<a class="folder" data-r href="#about" style="--c1:#7fd1b0;--c2:#2f9a7a"><div class="sheets"><i></i><i></i><i></i></div><div class="front"><b>2</b><span>รางวัล</span></div></a>
 </div>
 </div></section>
 
@@ -62,7 +64,7 @@
 </div></section>
 
 <section id="contact"><div class="wrap ct">
-<h2 class="big">มาคุยงานกัน</h2>
+<span class="idx">04 — ติดต่อ</span><h2 class="big" data-split>มาคุยงานกัน</h2>
 <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
 <a class="btn" href="mailto:hello@example.com">ส่งอีเมล</a>
 <footer>© 2026 ชื่อของคุณ</footer>
@@ -72,6 +74,7 @@
 <small id="dc"></small><h3 id="dt"></h3><p id="dd"></p><div class="chips" id="dk"></div>
 <a class="btn" id="dl" target="_blank" rel="noopener noreferrer" hidden>เปิดเว็บไซต์ ↗</a><p class="note" id="dn" hidden></p></div></dialog>
 
+<script src="js/fx.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

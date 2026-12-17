@@ -30,7 +30,7 @@ T.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".06" str
 // การ์ดผลงาน
 const track = $('#track'), dlg = $('#dlg');
 $('#np').textContent = PROJECTS.length;
-track.innerHTML = PROJECTS.map((p,i)=>`<article class="card" data-t="${p.type}"><div class="art" style="background:linear-gradient(135deg,${p.colors[0]},${p.colors[1]})">${p.live?'<span>ออนไลน์</span>':''}</div><h3>${p.title}</h3><p>${p.desc}</p><button data-i="${i}">ดูรายละเอียด</button></article>`).join('');
+track.innerHTML = PROJECTS.map((p,i)=>`<article class="card" data-t="${p.type}"><div class="art" style="--a:${p.colors[0]};--b:${p.colors[1]}"><em>0${i+1}</em>${p.live?'<span>ออนไลน์</span>':''}</div><h3>${p.title}</h3><p>${p.desc}</p><button data-i="${i}">ดูรายละเอียด</button></article>`).join('');
 track.addEventListener('click',e=>{
   const b = e.target.closest('button[data-i]'); if(!b) return;
   const p = PROJECTS[b.dataset.i];
@@ -72,9 +72,9 @@ let y = scrollY, cur = -1;
 
   // หน้าแรก: ต้นไม้ถอยออก ภูเขาและคนขยับ ข้อความลอยขึ้น แล้วค่อยมืด
   const p = pr(secs[0],y);
-  L.sky.style.transform = `scale(${1+p*.12})`;
-  L.mtn.style.transform = `translateY(${p*90}px) scale(${1+p*.3})`;
-  L.me.style.transform = `translateY(${p*150}px) scale(${1+p*.4})`;
+  L.sky.style.transform = `translate(${FX.mx*-6}px,${FX.my*-4}px) scale(${1.04+p*.12})`;
+  L.mtn.style.transform = `translate(${FX.mx*-16}px,${p*90+FX.my*-8}px) scale(${1+p*.3})`;
+  L.me.style.transform = `translate(${FX.mx*-26}px,${p*150+FX.my*-12}px) scale(${1+p*.4})`;
   // ต้นไม้ปิดจอไว้ก่อน แล้วค่อยแหวกออกสองข้าง
   const W = innerWidth;
   L.tl.style.transform = `translateX(${-p*W*.8}px) scale(${1+p*.3})`;
