@@ -46,8 +46,6 @@ $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   $$('.card').forEach(c=>c.hidden = b.dataset.f!=='all' && c.dataset.t!==b.dataset.f);
   track.scrollLeft = 0;
 }));
-$('#pv').onclick = ()=>track.scrollBy({left:-320,behavior:'smooth'});
-$('#nx').onclick = ()=>track.scrollBy({left:320,behavior:'smooth'});
 
 // ไทม์ไลน์ติดสีเมื่ออยู่กลางจอ
 const io = new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-40% 0px -40% 0px'});
@@ -61,7 +59,7 @@ ph.addEventListener('pointermove',e=>{
 });
 
 // ===== ฉากที่ขยับตามการเลื่อน =====
-const secs = ['home','about','work','contact'].map(id=>document.getElementById(id));
+const secs = ['home','about','work'].map(id=>document.getElementById(id));
 const links = $$('nav a'), mas = $('#mas'), nav = $('#nav');
 const L = {}; $$('[data-l]').forEach(e=>L[e.dataset.l]=e);
 const pr = (el,y) => cl((y-el.offsetTop)/(el.offsetHeight-innerHeight));
@@ -84,12 +82,15 @@ let y = scrollY, cur = -1;
   $('#hf').style.opacity = cl((p-.8)/.2);
   $('#cue').style.opacity = 1-cl(p*6);
 
-  // ผลงาน: ตัวอักษรลอยขึ้น พื้นหลังกวาดเป็นสีสว่าง แล้วการ์ดค่อยโผล่
-  const w = pr(secs[2],y), r = ez(cl(w/.3));
-  $('#wipe').style.clipPath = `circle(${r*150}% at 50% 100%)`;
+  // ผลงาน: แผ่นสีขาวเอียงๆ ขยายจนเต็มจอ แล้วผลงานค่อยๆ เลื่อนไปทางข้างตามการเลื่อนเมาส์
+  const E = innerHeight*.9, trk = $('#track'), tr = Math.max(0,trk.scrollWidth-innerWidth), D = E+tr*1.1;
+  const H = Math.round(innerHeight+D); if(Math.abs(secs[2].offsetHeight-H)>2) secs[2].style.height = H+'px';
+  const sy = y-secs[2].offsetTop, r = ez(cl(sy/E)), hz = cl((sy-E)/(tr*1.1||1));
+  $('#wipe').style.cssText = `transform:rotate(${(1-r)*-9}deg) scale(${.3+.72*r});border-radius:${(1-r)*70}px`;
   $('#wt').style.transform = `translateY(${(1-r)*28}vh) scale(${1+(1-r)*.7})`;
-  const c = ez(cl((w-.28)/.2)), wc = $('#wc');
-  wc.style.opacity = c; wc.style.transform = `translateY(${(1-c)*40}px)`; wc.style.pointerEvents = c>.5?'auto':'none';
+  const c = ez(cl((sy-E*.85)/(E*.3))), wc = $('#wc');
+  wc.style.opacity = c; wc.style.pointerEvents = c>.5?'auto':'none';
+  trk.style.transform = `translateX(${-hz*tr}px)`; $('#hp').style.transform = `scaleX(${hz})`;
 
   // เมนู
   let a = 0; secs.forEach((s,i)=>{ if(s.offsetTop<=y+innerHeight*.45) a = i; });
